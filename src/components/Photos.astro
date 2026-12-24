@@ -1,0 +1,38 @@
+---
+// Optional row of small photos (experience entries and project pages). Click one to see it larger.
+// Shows nothing when the entry has no `photos`.
+interface Props {
+  photos?: { src: string; caption?: string }[];
+}
+const { photos = [] } = Astro.props;
+---
+
+{photos.length > 0 && (
+  <div class="photos not-prose">
+    {photos.map(({ src, caption }, i) => (
+      <button type="button" data-photo={src} data-caption={caption} aria-label={`Enlarge photo: ${caption ?? i + 1}`}>
+        <img src={src} alt="" loading="lazy" />
+      </button>
+    ))}
+  </div>
+)}
+
+<script>
+  // One shared viewer. Esc, or a click anywhere on it, closes it.
+  document.addEventListener("click", (e) => {
+    const button = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-photo]");
+    if (!button) return;
+    const { photo, caption = "" } = button.dataset;
+    const viewer = document.createElement("dialog");
+    viewer.className = "photo-viewer";
+    viewer.setAttribute("aria-label", caption || "Photo");
+    const img = Object.assign(document.createElement("img"), { src: photo, alt: caption });
+    const text = Object.assign(document.createElement("p"), { textContent: caption });
+    const close = Object.assign(document.createElement("button"), { type: "button", textContent: "Close" });
+    viewer.append(img, text, close);
+    viewer.addEventListener("click", () => viewer.close());
+    viewer.addEventListener("close", () => viewer.remove());
+    document.body.append(viewer);
+    viewer.showModal();
+  });
+</script>

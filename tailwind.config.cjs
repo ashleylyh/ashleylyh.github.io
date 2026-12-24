@@ -2,7 +2,12 @@
 module.exports = {
 	content: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}'],
 	theme: {
-		extend: {},
+		extend: {
+			fontFamily: {
+				sans: ['"Source Sans 3"', '"Noto Sans TC"', 'system-ui', 'sans-serif'],
+				serif: ['"Source Serif 4"', '"Noto Serif TC"', 'Georgia', 'serif'],
+			},
+		},
 	},
 	plugins: [require("@tailwindcss/typography"), require("daisyui")],
 	daisyui: {
@@ -15,9 +20,9 @@ module.exports = {
 					"base-100": "oklch(100% 0 0)",
 					"base-200": "oklch(98% 0 0)",
 					"base-300": "oklch(94% 0 0)",
-					"base-content": "oklch(0% 0 0)",
-					"primary": "#BCDEE1",
-					"primary-content": "#110802",
+					"base-content": "#23292c",
+					"primary": "#11576d",
+					"primary-content": "#ffffff",
 					// "secondary": "oklch(34.465% 0.029 199.194)",
 					// "secondary-content": "oklch(86.893% 0.005 199.194)",
 					"accent": "#11576d",

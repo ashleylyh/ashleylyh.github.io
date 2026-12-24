@@ -3,6 +3,7 @@ title: STM32-Based Auto Pet Feeder
 description: Project in the Embedded Systems course focused on designing and implementing an automated pet feeder with feeding control and pet tracking using STM32 boards and IoT sensors.
 heroImage: /images/projects/elec3300.jpg
 category: System & Software
+dates:
 order: 9
 featured: false
 tags:

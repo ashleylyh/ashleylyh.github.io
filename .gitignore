@@ -22,3 +22,7 @@ pnpm-debug.log*
 .astro/
 
 .claude
+# full-size photos with location data; only web copies go in public/
+photo-originals/
+# text kept locally, never published
+private-drafts/

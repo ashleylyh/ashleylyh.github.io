@@ -1,0 +1,15 @@
+---
+// Image card used in the home page grid.
+import { projectUrl, type Project } from "../lib/projects";
+const { project } = Astro.props as { project: Project };
+const p = project.data;
+---
+
+<article>
+  {p.heroImage && <a href={projectUrl(project)} tabindex="-1" aria-hidden="true"><img class="thumb mb-4" src={p.heroImage} alt="" loading="lazy" /></a>}
+  <h3><a class="title-link" href={projectUrl(project)}>{p.shortTitle ?? p.title}</a></h3>
+  {p.dates && <p class="quiet mt-1">{p.dates}</p>}
+  {p.award && <p class="award-line">🏆 {p.award}</p>}
+  <p class="mt-1.5">{p.shortDescription ?? p.description}</p>
+  <div class="tag-list">{p.tags?.slice(0, 3).map((t) => <a href={`/projects/tag/${t}`}>{t}</a>)}</div>
+</article>

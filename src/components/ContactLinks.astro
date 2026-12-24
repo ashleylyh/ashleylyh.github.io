@@ -1,0 +1,8 @@
+---
+// Word links to contact and profile pages; edit them in src/config.ts. Links without a url are hidden.
+import { CONTACT_LINKS } from "../config";
+---
+
+<div class="words">
+  {CONTACT_LINKS.filter((l) => l.url).map((l) => <a class="word" href={l.url}>{l.label}</a>)}
+</div>

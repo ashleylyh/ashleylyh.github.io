@@ -12,7 +12,7 @@ tags:
   - Content Creation
 ---
 
-- Managed official cross-platform **social media** accounts, growing Instagram followers by **60%** (Experience camp account) and **30%** (Society main account) within one year, and reaching an audience of 1,000+ students.
-- Designed and Created Content for all social media platforms, driving a **40%** increase in average post engagement.
-- Designed marketing campaigns and event souvenirs that attracted **80+** participants across cultural events, strengthening the Taiwanese student community.
-- Authored the society's **first branding guideline**, providing a long-term framework that subsequent committees have adopted.
+- Managed the society's social media accounts, growing Instagram followers by **60%** (camp account) and **30%** (main account) within one year and reaching 1,000+ students.
+- Designed and created content for all platforms, increasing average post engagement by **40%**.
+- Designed marketing campaigns and event souvenirs that attracted **80+** participants.
+- Authored the society's **first branding guideline**, which later committees have adopted.

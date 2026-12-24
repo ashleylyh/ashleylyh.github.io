@@ -1,11 +1,10 @@
 ---
 title: Chalmers University of Technology
-program: "School Nominated Exchange Study in Master Level Courses"
+program: "Exchange Study in Master's-Level Courses (nominated by HKUST)"
 location: Sweden
 startDate: "2023-08"
 endDate: "2024-01"
 logo: /images/icons/chalmers.jpeg
 ---
 
-- Focusing on advanced computer science courses and cultural experiences
-- **Relevant Coursework:** Applied Signal Processing, Computer Graphic, Image Processing, Algorithm
+- **Relevant Coursework:** Applied Signal Processing, Computer Graphics, Image Processing, Algorithms

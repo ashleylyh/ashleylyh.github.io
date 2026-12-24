@@ -1,7 +1,7 @@
 ---
 title: Software Engineer Intern
-organization: Wiadvance Technology Co.
-location: Taiwan
+organization: WiAdvance Technology
+location: Taipei, Taiwan
 startDate: "2022-07-01"
 endDate: "2022-08-01"
 logo: /images/icons/wiadvance.png
@@ -11,5 +11,5 @@ tags:
   - API Development
 ---
 
-- Researched and optimized customer service workflows for a new cloud app release, reducing average user query resolution time by **20%** and boosting customer satisfaction ratings.
-- Debugged and enhanced **backend APIs** for the internal website, increasing system reliability by ensuring data fetching correctness.
+- Researched and optimized customer service workflows for a new cloud app release.
+- Debugged and enhanced **backend APIs** for the internal website, improving reliability by making sure data was fetched correctly.

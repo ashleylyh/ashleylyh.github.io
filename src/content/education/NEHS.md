@@ -7,6 +7,6 @@ endDate: "2021-06"
 logo: /images/icons/nehs.png
 ---
 
-- Financial manager of Dance society
-- Lead Coordinator of Joint-Club Annual Performance
-- Nationawide Short Essay Competition - Hsinchu Division - A Place
+- Financial manager of the dance society
+- Lead coordinator of the joint-club annual performance
+- Nationwide Short Essay Competition, Hsinchu Division: A Place

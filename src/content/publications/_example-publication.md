@@ -1,6 +1,6 @@
 ---
-# EXAMPLE ONLY — `draft: true` keeps this out of the published site.
-# Copy this file for each new paper, fill it in, and set draft: false (or delete the line).
+# EXAMPLE ONLY: files starting with "_" are ignored, so this never appears on the site.
+# Copy it to a new name for each paper, fill it in, and set draft: false (or delete the line).
 title: "Your Paper Title Goes Here"
 authors:
   - Yu-Hsi Li

@@ -1,5 +1,5 @@
 ---
-title: UIUX Designer
+title: UI/UX Designer
 organization: USThing
 section: activity
 startDate: "2022-09-01"
@@ -12,5 +12,5 @@ tags:
   - Prototyping
 ---
 
-- Designed a team introduction page, introducing team responsibility to the public.
-- Created the USTools admin interface and login page, streamlining administrative workflows for future features.
+- Designed the team introduction page explaining each team's responsibilities.
+- Designed the USTools admin interface and login page in Figma.

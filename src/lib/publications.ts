@@ -12,13 +12,3 @@ export async function getPublications(): Promise<Publication[]> {
       a.data.title.localeCompare(b.data.title)
   );
 }
-
-/** [year, papers][] in display order. */
-export function groupByYear(pubs: Publication[]): [number, Publication[]][] {
-  const groups = new Map<number, Publication[]>();
-  for (const p of pubs) {
-    if (!groups.has(p.data.year)) groups.set(p.data.year, []);
-    groups.get(p.data.year)!.push(p);
-  }
-  return [...groups.entries()];
-}

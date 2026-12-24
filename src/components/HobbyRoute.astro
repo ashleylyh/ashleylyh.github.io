@@ -1,0 +1,14 @@
+---
+// A flight route with one stop per country visited (Beyond work, about page).
+const { stops = 20 } = Astro.props;
+const y = (x: number) => 80 + 34 * Math.sin(x / 62) - x * 0.06;
+const at = (i: number) => 18 + (i * 440) / (stops - 1);
+const points = Array.from({ length: stops }, (_, i) => [at(i), y(at(i))]);
+const line = "M" + Array.from({ length: 111 }, (_, i) => 18 + i * 4).map((x) => `${x} ${y(x).toFixed(1)}`).join("L");
+---
+
+<svg class="route" viewBox="0 0 500 140" role="img" aria-label={`A flight route with ${stops} stops`}>
+  <path d={line} class="route-line"></path>
+  {points.map(([cx, cy]) => <circle cx={cx} cy={cy.toFixed(1)} r="5" />)}
+  <path class="route-plane" style={`offset-path:path("${line}")`} d="M15 0 5-3-2-13h-4l3 10h-7l-3-4h-3l2 7-2 7h3l3-4h7l-3 10h4L5 3z"></path>
+</svg>

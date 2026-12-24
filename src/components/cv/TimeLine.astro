@@ -1,46 +1,23 @@
 ---
-const { title, subtitle, logo, url, tags = [], lines = [], pi, piUrl, class: className } = Astro.props;
-// pi / piUrl: optional supervisor line, name linked to piUrl when given
-// class: extra classes on the content column, e.g. "pb-8" for more space below an entry (keeps the timeline line continuous)
-// lines: extra subtitle lines shown above `subtitle` (e.g. program, GPA)
+import Photos from "../Photos.astro";
+// One education or experience entry: dates and place on the left, details on the right.
+const { title, dates, location, organization, lines = [], pi, piUrl, logo, url, tags = [], photos } = Astro.props;
 ---
 
-<div class="flex">
-  <div class="education__time">
-    <span class="w-4 h-4 bg-primary block rounded-full mt-1"></span>
-    <span class="education__line bg-primary block h-full w-[2px] translate-x-[7px]"></span>
-  </div>
-  <div class:list={["experience__data bd-grid pl-3 pr-0 md:px-5 w-full min-w-0", className]}>
-    <div class="flex items-start gap-3">
-      {
-        logo && (
-          <a href={url} target="_blank" class="shrink-0">
-            <img src={logo} alt="" width="40" height="40" class="w-8 h-8 md:w-10 md:h-10 rounded object-contain bg-base-100" loading="lazy" />
-          </a>
-        )
-      }
+<article class="dated-row">
+  <p class="quiet">{dates}{location && <><br />{location}</>}</p>
+  <div>
+    <h3>{title}</h3>
+    <div class="mt-1.5 flex items-start gap-2.5">
+      {logo && <img src={logo} alt="" width="26" height="26" class="mt-0.5 h-[26px] w-[26px] shrink-0 rounded-sm object-contain" loading="lazy" />}
       <div>
-        <h3 class="font-semibold mb-1">{title}</h3>
-        {lines.filter(Boolean).map((line) => <div class="text-sm font-medium">{line}</div>)}
-        {
-          pi && (
-            <div class="text-sm font-medium">
-              PI: {piUrl ? <a href={piUrl} target="_blank" rel="noopener" class="link">{pi}</a> : pi}
-            </div>
-          )
-        }
-        <span class="font-light text-sm">{subtitle}</span>
+        {organization && <p class="font-semibold">{url ? <a class="title-link" href={url} target="_blank" rel="noopener">{organization}</a> : organization}</p>}
+        {lines.filter(Boolean).map((line) => <p>{line}</p>)}
+        {pi && <p class="quiet">PI: {piUrl ? <a class="word" href={piUrl} target="_blank" rel="noopener">{pi}</a> : pi}</p>}
       </div>
     </div>
-    <div class="my-2 md:text-justify prose max-w-none">
-      <slot />
-    </div>
-    {
-      tags.length > 0 && (
-        <div class="flex flex-wrap gap-1 mb-2">
-          {tags.map((tag) => <span class="badge badge-warning border-0">{tag}</span>)}
-        </div>
-      )
-    }
+    <div class="copy mt-3"><slot /></div>
+    <Photos photos={photos} />
+    {tags.length > 0 && <div class="tag-list">{tags.map((t) => <span>{t}</span>)}</div>}
   </div>
-</div>
+</article>

@@ -1,0 +1,17 @@
+---
+// Full-width row used on the projects page and tag pages.
+import { projectUrl, type Project } from "../lib/projects";
+const { project } = Astro.props as { project: Project };
+const p = project.data;
+---
+
+<article class:list={["project-row", { "no-image": !p.heroImage }]}>
+  {p.heroImage && <a href={projectUrl(project)} tabindex="-1" aria-hidden="true"><img class="thumb" src={p.heroImage} alt="" loading="lazy" /></a>}
+  <div>
+    <h3><a class="title-link" href={projectUrl(project)}>{p.title}</a></h3>
+    {p.dates && <p class="quiet mt-1">{p.dates}</p>}
+    {p.award && <p class="award-line">🏆 {p.award}</p>}
+    <p class="mt-1.5">{p.description}</p>
+    <div class="tag-list">{p.tags?.slice(0, 6).map((t) => <a href={`/projects/tag/${t}`}>{t}</a>)}</div>
+  </div>
+</article>

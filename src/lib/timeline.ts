@@ -15,9 +15,8 @@ export const latestEndFirst = (a: TimelineEntry, b: TimelineEntry) => endValue(b
 /** "Sep 2024" (UTC: frontmatter dates are UTC midnight) or "Present". */
 export const fmtMonth = (d?: Date) => (d ? dayjs.utc(d).format("MMM YYYY") : "Present");
 
-/** "Sep 2024 – Present · Location" */
-export const dateLine = (d: TimelineEntry["data"]) =>
-  [`${fmtMonth(d.startDate)} – ${fmtMonth(d.endDate)}`, d.location].filter(Boolean).join(" · ");
+/** "Sep 2024 – Present" */
+export const dateRange = (d: TimelineEntry["data"]) => `${fmtMonth(d.startDate)} – ${fmtMonth(d.endDate)}`;
 
 /** Sorted entries with their rendered Markdown body attached as `Body`. */
 export async function withBodies<T extends TimelineEntry>(entries: T[]) {

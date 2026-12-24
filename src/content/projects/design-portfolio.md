@@ -3,6 +3,7 @@ title: Design Portfolio
 description: A selection of my graphic and visual design work, hosted on Canva.
 heroImage: /images/projects/portfolio.jpg
 category: Art & Design
+dates:
 order: 14
 featured: false
 tags:

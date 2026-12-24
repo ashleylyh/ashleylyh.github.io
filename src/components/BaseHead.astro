@@ -2,7 +2,7 @@
 // Import the global.css file here so that it is included on
 // all pages through the use of the <BaseHead /> component.
 import '../styles/global.css';
-import { GA_MEASUREMENT_ID, TRANSITION_API } from '../config';
+import { GA_MEASUREMENT_ID } from '../config';
 
 export interface Props {
 	title: string;
@@ -11,7 +11,7 @@ export interface Props {
 	ogType?: string;
 }
 
-const { title, description, image = '/social_img.webp', ogType = 'website' } = Astro.props;
+const { title, description, image = '/social_img.png', ogType = 'website' } = Astro.props;
 // Analytics only on the built site, so local `npm run dev` previews aren't counted.
 const loadAnalytics = import.meta.env.PROD && GA_MEASUREMENT_ID;
 ---
@@ -21,6 +21,11 @@ const loadAnalytics = import.meta.env.PROD && GA_MEASUREMENT_ID;
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
 <meta name="generator" content={Astro.generator} />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" />
 
 <!-- Primary Meta Tags -->
 <title>{title}</title>
@@ -46,28 +51,12 @@ const loadAnalytics = import.meta.env.PROD && GA_MEASUREMENT_ID;
 	loadAnalytics && (
 		<>
 			<script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}></script>
-			<script is:inline define:vars={{ gaId: GA_MEASUREMENT_ID, spaNav: TRANSITION_API }}>
+			<script is:inline define:vars={{ gaId: GA_MEASUREMENT_ID }}>
 				window.dataLayer = window.dataLayer || [];
 				window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
-				// Guard: with View Transitions this head script can be seen again on page swaps; set up only once.
-				if (!window.__gaInitialized) {
-					window.__gaInitialized = true;
-					window.gtag('js', new Date());
-					if (spaNav) {
-						// Pages change without a full reload, so send a page_view on every navigation
-						// ("astro:page-load" also fires on the first load).
-						window.gtag('config', gaId, { send_page_view: false });
-						document.addEventListener('astro:page-load', () => {
-							window.gtag('event', 'page_view', {
-								page_location: location.href,
-								page_path: location.pathname,
-								page_title: document.title,
-							});
-						});
-					} else {
-						window.gtag('config', gaId);
-					}
-				}
+				window.gtag('js', new Date());
+				// One page_view per page load. Relies on TRANSITION_API = false in config.ts.
+				window.gtag('config', gaId);
 			</script>
 		</>
 	)

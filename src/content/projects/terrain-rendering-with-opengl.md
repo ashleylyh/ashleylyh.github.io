@@ -1,8 +1,9 @@
 ---
 title: Terrain Rendering with OpenGL
-description: Project in the Computer Graphics course focused on developing a terrain rendering system using heightfield textures and procedural height maps to achieve realistic visualization with dynamic lighting and shading.
+description: Project in the Computer Graphics course at Chalmers focused on developing a terrain rendering system using heightfield textures and procedural height maps to achieve realistic visualization with dynamic lighting and shading.
 heroImage: /images/projects/tda362.jpg
 category: Computer Graphics & Image Processing
+dates:
 order: 11
 featured: false
 tags:
@@ -14,7 +15,7 @@ tags:
   - "Procedural Terrain"
 ---
 
-Project in the Computer Graphics course focused on developing a terrain rendering system using heightfield textures and procedural height maps to achieve realistic visualization with dynamic lighting and shading.
+Project in the Computer Graphics course at Chalmers focused on developing a terrain rendering system using heightfield textures and procedural height maps to achieve realistic visualization with dynamic lighting and shading.
 
 ## Key Technology & Contributions
 

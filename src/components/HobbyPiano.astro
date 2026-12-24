@@ -1,0 +1,37 @@
+---
+// One octave and a bit that visitors can play (Beyond work, about page).
+const white = [["C4", 261.63], ["D4", 293.66], ["E4", 329.63], ["F4", 349.23], ["G4", 392.0], ["A4", 440.0], ["B4", 493.88], ["C5", 523.25], ["D5", 587.33], ["E5", 659.25]] as const;
+// [name, frequency, index of the white key it sits after]
+const black = [["C sharp 4", 277.18, 0], ["D sharp 4", 311.13, 1], ["F sharp 4", 369.99, 3], ["G sharp 4", 415.3, 4], ["A sharp 4", 466.16, 5], ["C sharp 5", 554.37, 7], ["D sharp 5", 622.25, 8]] as const;
+---
+
+<div class="piano" role="group" aria-label="Playable piano">
+  {white.map(([name, hz]) => <button type="button" class="key" data-hz={hz} aria-label={name}></button>)}
+  {black.map(([name, hz, after]) => <button type="button" class="key key-black" data-hz={hz} aria-label={name} style={`left:${(after + 1) * 10}%`}></button>)}
+</div>
+
+<script>
+  // Sound only ever starts from a visitor's own click, tap or key press.
+  let audio: AudioContext | undefined;
+  document.addEventListener("click", (e) => {
+    const key = (e.target as HTMLElement).closest<HTMLButtonElement>(".key");
+    if (!key) return;
+    audio ??= new AudioContext();
+    audio.resume();
+    const now = audio.currentTime;
+    const hz = Number(key.dataset.hz);
+    [[1, 0.22], [2, 0.07], [3, 0.03]].forEach(([harmonic, level]) => {
+      const osc = audio!.createOscillator();
+      const gain = audio!.createGain();
+      osc.frequency.value = hz * harmonic;
+      gain.gain.setValueAtTime(0, now);
+      gain.gain.linearRampToValueAtTime(level, now + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.4 / harmonic);
+      osc.connect(gain).connect(audio!.destination);
+      osc.start(now);
+      osc.stop(now + 1.5);
+    });
+    key.classList.add("is-played");
+    setTimeout(() => key.classList.remove("is-played"), 180);
+  });
+</script>

@@ -1,4 +1,5 @@
 ---
+import Photos from "../../components/Photos.astro";
 import PostLayout from "../../layouts/PostLayout.astro";
 import { getProjects, projectUrl, type Project } from "../../lib/projects";
 
@@ -19,6 +20,7 @@ const { Content } = await entry.render();
   title={project.title}
   description={project.description}
   pubDate={project.pubDate}
+  dates={project.dates}
   heroImage={project.heroImage}
   badge={project.badge}
   award={project.award}
@@ -26,12 +28,14 @@ const { Content } = await entry.render();
   tagBase="/projects/tag"
 >
   {
-    (project.link || project.report) && (
-      <div class="not-prose flex gap-2 mb-6">
-        {project.link && <a class="btn btn-outline btn-sm" href={project.link} target="_blank">View project</a>}
-        {project.report && <a class="btn btn-outline btn-sm" href={project.report} target="_blank">Read report</a>}
+    (project.link || project.code || project.report) && (
+      <div class="not-prose words mb-6">
+        {project.link && <a class="word" href={project.link} target="_blank" rel="noopener">View project</a>}
+        {project.code && <a class="word" href={project.code} target="_blank" rel="noopener">View code</a>}
+        {project.report && <a class="word" href={project.report} target="_blank" rel="noopener">Read report</a>}
       </div>
     )
   }
   <Content />
+  <Photos photos={project.photos} />
 </PostLayout>
