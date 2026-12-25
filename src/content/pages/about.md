@@ -12,6 +12,7 @@ awards:
   - title: Taiwan SMART 50 Award
     date: 2026
     description: Taiwan Ministry of Health and Welfare · T2D Risk Calculator, Academia Sinica · Apr 2026
+    amount: 100,000 NTD / team
   - title: HKSAR Government Scholarship - Reaching Out Award
     date: 2023-2024
     description: HKSAR Government · Exchange at Chalmers University of Technology, Aug 2023 – Jan 2024
